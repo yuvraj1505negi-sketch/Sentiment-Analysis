@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazon Review Sentiment Analysis</title>
+
+    <meta name="description" content="Amazon Product Review Sentiment Analysis using Machine Learning, NLP and TF-IDF">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-container">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    🛒
+                </div>
+
+                <div class="brand-text">
+                    <h2>ReviewSense</h2>
+                    <span>Amazon Sentiment Analysis</span>
+                </div>
+
+            </div>
+
+
+            <nav class="navigation">
+
+                <a href="#home">Home</a>
+                <a href="#analyze">Analyze</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#technology">Technology</a>
+                <a href="#about">About</a>
+
+            </nav>
+
+
+            <a href="#analyze" class="nav-button">
+                Analyze Review
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        🤖 Machine Learning + NLP
+                    </div>
+
+
+                    <h1>
+                        Understand What Customers
+                        <span>Really Think.</span>
+                    </h1>
+
+
+                    <p>
+                        Analyze Amazon product reviews using Natural Language
+                        Processing and Machine Learning to classify customer
+                        opinions as Positive, Negative, or Neutral.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="#analyze" class="btn btn-primary">
+                            🔍 Analyze a Review
+                        </a>
+
+                        <a href="#workflow" class="btn btn-secondary">
+                            How It Works
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-statistics">
+
+                        <div class="stat">
+                            <strong>3</strong>
+                            <span>Sentiment Classes</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>TF-IDF</strong>
+                            <span>Feature Extraction</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>ML</strong>
+                            <span>Classification</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO VISUAL -->
+
+                <div class="hero-visual">
+
+                    <div class="floating-card positive-floating">
+
+                        <span>😊</span>
+
+                        <div>
+                            <strong>Positive</strong>
+                            <small>Excellent product!</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-dashboard">
+
+                        <div class="dashboard-top">
+
+                            <div>
+                                <span>AI Analysis</span>
+                                <strong>Sentiment</strong>
+                            </div>
+
+                            <span class="status-dot"></span>
+
+                        </div>
+
+
+                        <div class="sentiment-ring">
+
+                            <div class="ring-center">
+                                <strong>AI</strong>
+                                <span>Analysis</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-item">
+
+                            <span>
+                                <i class="dot positive-dot"></i>
+                                Positive
+                            </span>
+
+                            <strong>😊</strong>
+
+                        </div>
+
+
+                        <div class="dashboard-item">
+
+                            <span>
+                                <i class="dot neutral-dot"></i>
+                                Neutral
+                            </span>
+
+                            <strong>😐</strong>
+
+                        </div>
+
+
+                        <div class="dashboard-item">
+
+                            <span>
+                                <i class="dot negative-dot"></i>
+                                Negative
+                            </span>
+
+                            <strong>😞</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card prediction-floating">
+
+                        <span>🎯</span>
+
+                        <div>
+                            <strong>Prediction</strong>
+                            <small>Instant Result</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ANALYSIS SECTION
+        ================================================== -->
+
+        <section class="analysis-section" id="analyze">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    SENTIMENT PREDICTION
+                </span>
+
+                <h2>
+                    Analyze an Amazon Product Review
+                </h2>
+
+                <p>
+                    Enter a customer review below and analyze its
+                    sentiment using the machine learning system.
+                </p>
+
+            </div>
+
+
+            <div class="analysis-container">
+
+                <!-- INPUT -->
+
+                <div class="analysis-card">
+
+                    <div class="card-header">
+
+                        <div class="card-icon blue-icon">
+                            📝
+                        </div>
+
+                        <div>
+                            <h3>Customer Review</h3>
+                            <p>Enter or paste a product review</p>
+                        </div>
+
+                    </div>
+
+
+                    <label for="reviewInput">
+                        Your Review
+                    </label>
+
+
+                    <textarea id="reviewInput" maxlength="2000"
+                        placeholder="Example: I am extremely happy with this product. The quality is excellent and it works exactly as described..."></textarea>
+
+
+                    <div class="textarea-footer">
+
+                        <span>
+                            <strong id="characterCount">0</strong>/2000 characters
+                        </span>
+
+                        <span>
+                            🔒 Your review is used for prediction
+                        </span>
+
+                    </div>
+
+
+                    <button id="analyzeButton" class="analyze-button" type="button">
+
+                        <span>🔍</span>
+                        Analyze Sentiment
+
+                    </button>
+
+
+                    <button id="clearButton" class="clear-button" type="button">
+
+                        Clear Review
+
+                    </button>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div class="analysis-card result-card">
+
+                    <div class="card-header">
+
+                        <div class="card-icon purple-icon">
+                            📊
+                        </div>
+
+                        <div>
+                            <h3>Prediction Result</h3>
+                            <p>Machine learning sentiment output</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMPTY RESULT -->
+
+                    <div id="emptyResult" class="empty-result">
+
+                        <div class="empty-result-icon">
+                            💬
+                        </div>
+
+                        <h3>Ready to Analyze</h3>
+
+                        <p>
+                            Enter a review and click
+                            <strong>Analyze Sentiment</strong>
+                            to see the result.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESULT -->
+
+                    <div id="predictionResult" class="prediction-result hidden">
+
+                        <div id="sentimentIcon" class="sentiment-icon-large">
+                            😊
+                        </div>
+
+
+                        <span class="prediction-label">
+                            PREDICTED SENTIMENT
+                        </span>
+
+
+                        <h2 id="sentimentText">
+                            Positive
+                        </h2>
+
+
+                        <p id="sentimentDescription">
+                            The review expresses a positive opinion.
+                        </p>
+
+
+                        <div class="confidence-container">
+
+                            <div class="confidence-heading">
+
+                                <span>
+                                    Prediction Confidence
+                                </span>
+
+                                <strong id="confidenceText">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="confidence-bar">
+
+                                <div id="confidenceProgress" class="confidence-progress">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SENTIMENT CATEGORIES
+        ================================================== -->
+
+        <section class="sentiment-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    CLASSIFICATION
+                </span>
+
+                <h2>
+                    Three Sentiment Categories
+                </h2>
+
+                <p>
+                    The system classifies customer reviews into
+                    three sentiment categories.
+                </p>
+
+            </div>
+
+
+            <div class="sentiment-grid">
+
+                <article class="sentiment-card positive-card">
+
+                    <div class="sentiment-card-icon">
+                        😊
+                    </div>
+
+                    <h3>Positive</h3>
+
+                    <p>
+                        Indicates satisfaction, appreciation or a
+                        favorable opinion about a product.
+                    </p>
+
+                    <span class="category-label positive-label">
+                        Positive Opinion
+                    </span>
+
+                </article>
+
+
+                <article class="sentiment-card neutral-card">
+
+                    <div class="sentiment-card-icon">
+                        😐
+                    </div>
+
+                    <h3>Neutral</h3>
+
+                    <p>
+                        Indicates a relatively balanced or neutral
+                        opinion about the product.
+                    </p>
+
+                    <span class="category-label neutral-label">
+                        Neutral Opinion
+                    </span>
+
+                </article>
+
+
+                <article class="sentiment-card negative-card">
+
+                    <div class="sentiment-card-icon">
+                        😞
+                    </div>
+
+                    <h3>Negative</h3>
+
+                    <p>
+                        Indicates dissatisfaction, complaints or
+                        an unfavorable opinion.
+                    </p>
+
+                    <span class="category-label negative-label">
+                        Negative Opinion
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             EXAMPLE REVIEWS
+        ================================================== -->
+
+        <section class="examples-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    TRY A SAMPLE
+                </span>
+
+                <h2>
+                    Example Amazon Reviews
+                </h2>
+
+                <p>
+                    Select an example to test the interface.
+                </p>
+
+            </div>
+
+
+            <div class="examples-grid">
+
+                <article class="example-card"
+                    data-example="The product is excellent. The quality is amazing and I am very happy with my purchase.">
+
+                    <div class="example-header">
+
+                        <span class="example-icon positive-bg">
+                            😊
+                        </span>
+
+                        <span class="example-label positive-text">
+                            Positive
+                        </span>
+
+                    </div>
+
+                    <p>
+                        "The product is excellent. The quality is amazing
+                        and I am very happy with my purchase."
+                    </p>
+
+                    <span class="use-example">
+                        Use this review →
+                    </span>
+
+                </article>
+
+
+                <article class="example-card"
+                    data-example="The product arrived on time. It works as expected and the quality is acceptable.">
+
+                    <div class="example-header">
+
+                        <span class="example-icon neutral-bg">
+                            😐
+                        </span>
+
+                        <span class="example-label neutral-text">
+                            Neutral
+                        </span>
+
+                    </div>
+
+                    <p>
+                        "The product arrived on time. It works as expected
+                        and the quality is acceptable."
+                    </p>
+
+                    <span class="use-example">
+                        Use this review →
+                    </span>
+
+                </article>
+
+
+                <article class="example-card"
+                    data-example="The product stopped working after a few days. I am disappointed with the quality and would not recommend it.">
+
+                    <div class="example-header">
+
+                        <span class="example-icon negative-bg">
+                            😞
+                        </span>
+
+                        <span class="example-label negative-text">
+                            Negative
+                        </span>
+
+                    </div>
+
+                    <p>
+                        "The product stopped working after a few days.
+                        I am disappointed with the quality."
+                    </p>
+
+                    <span class="use-example">
+                        Use this review →
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             WORKFLOW
+        ================================================== -->
+
+        <section class="workflow-section" id="workflow">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    PROJECT METHODOLOGY
+                </span>
+
+                <h2>
+                    How the System Works
+                </h2>
+
+                <p>
+                    The proposed system follows a complete NLP and
+                    machine learning workflow.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-container">
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        01
+                    </span>
+
+                    <div class="workflow-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        Dataset
+                    </h3>
+
+                    <p>
+                        Amazon Product Reviews Dataset
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-arrow">
+                    →
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        02
+                    </span>
+
+                    <div class="workflow-icon">
+                        🧹
+                    </div>
+
+                    <h3>
+                        Preprocessing
+                    </h3>
+
+                    <p>
+                        Clean and prepare review text
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-arrow">
+                    →
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        03
+                    </span>
+
+                    <div class="workflow-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        EDA
+                    </h3>
+
+                    <p>
+                        Explore patterns and data
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-arrow">
+                    →
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        04
+                    </span>
+
+                    <div class="workflow-icon">
+                        🔢
+                    </div>
+
+                    <h3>
+                        TF-IDF
+                    </h3>
+
+                    <p>
+                        Extract text features
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-arrow">
+                    →
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        05
+                    </span>
+
+                    <div class="workflow-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        ML Models
+                    </h3>
+
+                    <p>
+                        Train classification models
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-arrow">
+                    →
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <span class="step-number">
+                        06
+                    </span>
+
+                    <div class="workflow-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Prediction
+                    </h3>
+
+                    <p>
+                        Positive / Neutral / Negative
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MACHINE LEARNING MODELS
+        ================================================== -->
+
+        <section class="models-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    MACHINE LEARNING
+                </span>
+
+                <h2>
+                    Models Used for Comparison
+                </h2>
+
+                <p>
+                    Multiple machine learning algorithms are proposed
+                    for sentiment classification.
+                </p>
+
+            </div>
+
+
+            <div class="model-grid">
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Logistic Regression
+                    </h3>
+
+                    <p>
+                        A classification algorithm used to predict
+                        sentiment classes from TF-IDF features.
+                    </p>
+
+                </div>
+
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        🧮
+                    </div>
+
+                    <h3>
+                        Naïve Bayes
+                    </h3>
+
+                    <p>
+                        A probabilistic machine learning approach
+                        suitable for text classification.
+                    </p>
+
+                </div>
+
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        ⚙️
+                    </div>
+
+                    <h3>
+                        Support Vector Machine
+                    </h3>
+
+                    <p>
+                        A supervised learning algorithm used to
+                        classify textual feature vectors.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TECHNOLOGY
+        ================================================== -->
+
+        <section class="technology-section" id="technology">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    TECHNOLOGY STACK
+                </span>
+
+                <h2>
+                    Tools & Technologies
+                </h2>
+
+                <p>
+                    Technologies specified for the development of
+                    the sentiment analysis system.
+                </p>
+
+            </div>
+
+
+            <div class="technology-grid">
+
+                <div class="technology-card">
+                    <div>🐍</div>
+                    <h3>Python</h3>
+                    <p>Programming Language</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>📚</div>
+                    <h3>NLTK</h3>
+                    <p>NLP Processing</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>🤖</div>
+                    <h3>Scikit-learn</h3>
+                    <p>Machine Learning</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>🐼</div>
+                    <h3>Pandas</h3>
+                    <p>Data Processing</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>🔢</div>
+                    <h3>NumPy</h3>
+                    <p>Numerical Computing</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>📊</div>
+                    <h3>Matplotlib</h3>
+                    <p>Data Visualization</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>🌐</div>
+                    <h3>Streamlit</h3>
+                    <p>Web Application</p>
+                </div>
+
+                <div class="technology-card">
+                    <div>🗃️</div>
+                    <h3>Amazon Dataset</h3>
+                    <p>Review Data</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ABOUT
+        ================================================== -->
+
+        <section class="about-section" id="about">
+
+            <div class="about-container">
+
+                <div class="about-content">
+
+                    <span class="section-label">
+                        ABOUT THE PROJECT
+                    </span>
+
+                    <h2>
+                        Turning Customer Reviews Into Meaningful Insights
+                    </h2>
+
+                    <p>
+                        Amazon product reviews contain valuable information
+                        about customer experiences and opinions. However,
+                        analysing a large number of reviews manually can be
+                        difficult and time-consuming.
+                    </p>
+
+                    <p>
+                        This project applies Natural Language Processing,
+                        TF-IDF feature extraction and Machine Learning
+                        algorithms to automatically classify customer reviews
+                        into Positive, Negative and Neutral categories.
+                    </p>
+
+                    <a href="#analyze" class="btn btn-primary">
+                        Try the Analyzer
+                    </a>
+
+                </div>
+
+
+                <div class="project-details">
+
+                    <div class="detail-row">
+                        <span>🎓 Project</span>
+                        <strong>BSc Data Science</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>📦 Dataset</span>
+                        <strong>Amazon Product Reviews</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>🔢 Feature Extraction</span>
+                        <strong>TF-IDF</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>🧠 Algorithms</span>
+                        <strong>LR / NB / SVM</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>🎯 Output</span>
+                        <strong>3 Sentiment Classes</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>🌐 Deployment</span>
+                        <strong>Streamlit</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                🛒 ReviewSense
+            </div>
+
+            <p>
+                Sentiment Analysis on Amazon Product Reviews Using Machine Learning
+            </p>
+
+            <span>
+                BSc Data Science • Academic Year 2026–2027
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
