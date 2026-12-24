@@ -47,15 +47,21 @@ st.markdown(
 
 st.divider()
 
-# --------------------------------
-# REVIEW INPUT
-# --------------------------------
+# FUNCTION TO SELECT AN EXAMPLE REVIEW
+def select_example(example):
+    st.session_state["review_input"] = example
 
+
+# REVIEW INPUT
 st.header("Analyze Product Reviews")
 
 st.write(
     "Enter an Amazon product review below to identify its sentiment."
 )
+
+# Initialize text box value
+if "review_input" not in st.session_state:
+    st.session_state["review_input"] = ""
 
 review = st.text_area(
     "Enter your review:",
@@ -64,24 +70,17 @@ review = st.text_area(
     key="review_input"
 )
 
-# --------------------------------
-# SENTIMENT ANALYSIS
-# --------------------------------
 
+# SENTIMENT ANALYSIS
 if st.button("Analyze Sentiment", use_container_width=True):
 
     if not review.strip():
-
         st.warning("Please enter a product review first.")
 
     else:
-
         try:
             with st.spinner("Loading model and analyzing review..."):
-
-                # Import and load prediction module only when needed
                 from src.predict import predict_sentiment
-
                 result = predict_sentiment(review)
 
             sentiment = str(result).strip().lower()
@@ -89,46 +88,32 @@ if st.button("Analyze Sentiment", use_container_width=True):
             st.subheader("Analysis Result")
 
             if "positive" in sentiment:
-
                 st.success("😊 Positive Sentiment")
-
                 st.write(
                     "The review expresses a positive opinion about the product."
                 )
 
             elif "negative" in sentiment:
-
                 st.error("😞 Negative Sentiment")
-
                 st.write(
                     "The review expresses a negative opinion about the product."
                 )
 
             elif "neutral" in sentiment:
-
                 st.info("😐 Neutral Sentiment")
-
                 st.write(
                     "The review expresses a neutral opinion about the product."
                 )
 
             else:
-
-                st.warning(
-                    f"Model returned: {result}. "
-                    "The sentiment label mapping needs to be checked."
-                )
+                st.warning(f"Model returned: {result}")
 
         except Exception as e:
-
             st.error("Unable to perform sentiment analysis.")
-
             st.exception(e)
 
-# --------------------------------
-# EXAMPLE REVIEWS
-# --------------------------------
 
+# EXAMPLE REVIEWS
 st.divider()
 
 st.header("Example Reviews")
@@ -141,7 +126,10 @@ examples = [
 
 for index, example in enumerate(examples):
 
-    if st.button(example, use_container_width=True, key=f"example_{index}"):
-
-        st.session_state["review_input"] = example
-        st.rerun()
+    st.button(
+        example,
+        use_container_width=True,
+        key=f"example_{index}",
+        on_click=select_example,
+        args=(example,)
+    )
